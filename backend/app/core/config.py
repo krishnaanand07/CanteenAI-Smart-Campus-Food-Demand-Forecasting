@@ -1,6 +1,8 @@
+import json
 from typing import List, Optional, Union
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 from pydantic import field_validator, model_validator
+from typing_extensions import Annotated
 
 DEV_DEFAULT_SECRET = "canteen-ai-dev-secret-key-change-in-production-2026"
 
@@ -26,8 +28,8 @@ class Settings(BaseSettings):
     MODEL_ARTIFACT_PATH: Optional[str] = None
     EVALUATION_METRICS_PATH: Optional[str] = None
 
-    # CORS
-    BACKEND_CORS_ORIGINS: List[str] = [
+    # CORS (NoDecode lets validator accept JSON arrays, comma-separated URLs, or empty string)
+    BACKEND_CORS_ORIGINS: Annotated[List[str], NoDecode] = [
         "http://localhost:3000",
         "http://localhost:5173",
         "http://127.0.0.1:3000",
@@ -45,12 +47,18 @@ class Settings(BaseSettings):
 
     @field_validator("BACKEND_CORS_ORIGINS", mode="before")
     @classmethod
-    def assemble_cors_origins(cls, v: Union[str, List[str]]) -> List[str]:
-        if isinstance(v, str) and not v.startswith("["):
-            return [i.strip() for i in v.split(",") if i.strip()]
-        elif isinstance(v, list):
-            return v
-        return ["*"]
+    def assemble_cors_origins(cls, v: Union[str, List[str], None]) -> List[str]:
+        if isinstance(v, list):
+            return [str(i).strip().rstrip("/") for i in v if str(i).strip()]
+        if isinstance(v, str):
+            raw = v.strip()
+            if not raw:
+                return []
+            if raw.startswith("["):
+                parsed = json.loads(raw)
+                return [str(i).strip().rstrip("/") for i in parsed if str(i).strip()]
+            return [i.strip().rstrip("/") for i in raw.split(",") if i.strip()]
+        return []
 
     @model_validator(mode="after")
     def validate_production_security(self) -> "Settings":
