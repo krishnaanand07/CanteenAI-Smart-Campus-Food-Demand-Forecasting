@@ -21,15 +21,16 @@ This guide covers deploying the three-tier **CanteenAI** platform:
 
 ---
 
-## 2. Backend & Database Deployment (Render)
+## 2. Backend & Database Deployment (Render – Free Tier)
 
-### Option A: Blueprint (`render.yaml`)
-1. Push the repository to GitHub (after review).
-2. In the Render Dashboard, choose **New → Blueprint** and select the repository.
-3. Render provisions:
-   - `canteenai-postgres` (Managed PostgreSQL database `canteen_ai`)
-   - `canteenai-backend` (Python Web Service)
-4. Verify the Render build and start commands (already defined in `render.yaml`):
+### Option A: Manual Setup (Recommended on Free Tier — No Blueprint Required)
+1. **Create Free PostgreSQL Database** (on Render, or use a free PostgreSQL database from **Neon** / **Supabase**):
+   - In Render Dashboard: **New → PostgreSQL** → Name: `canteenai-postgres` → Instance Type: **Free** → **Create Database**.
+   - Copy the **Internal Database URL** (if using Render Postgres) or **Connection String** (if using Neon/Supabase).
+2. **Create Free Web Service**:
+   - In Render Dashboard: **New → Web Service** → connect `krishnaanand07/CanteenAI-Smart-Campus-Food-Demand-Forecasting`.
+   - **Instance Type**: **Free** (`$0/month`, single Uvicorn worker fits within 512 MB RAM).
+   - **Runtime**: `Python 3`
    - **Build Command**:
      ```bash
      pip install -r backend/requirements.txt -r ml/requirements-inference.txt
@@ -39,6 +40,13 @@ This guide covers deploying the three-tier **CanteenAI** platform:
      cd backend && alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT
      ```
    - **Health Check Path**: `/api/health`
+   - Add the environment variables from the table below (`DATABASE_URL`, `SECRET_KEY`, `ENVIRONMENT=production`, `CANTEEN_SAFETY_BUFFER_RATE=0.08`, `BACKEND_CORS_ORIGINS`).
+
+### Option B: Blueprint (`render.yaml`)
+`render.yaml` is now configured with `plan: free` for both the web service and PostgreSQL database:
+1. In the Render Dashboard, choose **New → Blueprint** and select `krishnaanand07/CanteenAI-Smart-Campus-Food-Demand-Forecasting`.
+2. Render provisions `canteenai-postgres` (`plan: free`) and `canteenai-backend` (`plan: free`).
+3. *(Note: On Render's free tier, web services sleep after 15 minutes of inactivity and take ~30–50s on cold start, and Render Free PostgreSQL databases expire after 30 days—use Neon/Supabase free Postgres if you want a non-expiring free DB.)*
 
 ### Required Backend Environment Variables
 | Variable | Value / Source | Notes |
