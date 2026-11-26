@@ -1,0 +1,50 @@
+# Environment & secrets (never commit real .env files)
+.env
+.env.*
+!.env.example
+
+# Sensitive keys & credentials
+*.pem
+*.key
+*.p12
+credentials.json
+secrets.json
+
+# Python virtual environments & caches
+.venv/
+venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.coverage
+htmlcov/
+
+# Local & temporary databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Frontend Node / Vite build outputs
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Large / sensitive raw datasets & notebook checkpoints
+ml/data/raw/*
+!ml/data/raw/.gitkeep
+ml/notebooks/.ipynb_checkpoints/
+
+# Temporary files, logs & OS artifacts
+*.tmp
+*.bak
+*.swp
+*~
+*.log
+.DS_Store
+Thumbs.db

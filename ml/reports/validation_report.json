@@ -1,0 +1,59 @@
+{
+  "passed": true,
+  "row_count": 1552,
+  "num_items": 8,
+  "date_min": "2026-05-01",
+  "date_max": "2026-11-25",
+  "missing_columns": [],
+  "missing_values": {},
+  "exact_duplicate_rows": 0,
+  "same_day_item_duplicates": 0,
+  "invalid_date_rows": 0,
+  "negative_quantity_rows": 0,
+  "zero_quantity_rows": 176,
+  "non_positive_price_rows": 0,
+  "total_amount_mismatch_rows": 0,
+  "identity_conflicts": [],
+  "missing_dates_per_item": {
+    "1": 15,
+    "2": 15,
+    "3": 15,
+    "4": 15,
+    "5": 15,
+    "6": 15,
+    "7": 15,
+    "8": 15
+  },
+  "demand_spikes": [
+    {
+      "food_item_id": 3,
+      "sale_date": "2026-09-18",
+      "quantity_sold": 333.0,
+      "upper_fence": 325.62
+    },
+    {
+      "food_item_id": 3,
+      "sale_date": "2026-11-06",
+      "quantity_sold": 331.0,
+      "upper_fence": 325.62
+    },
+    {
+      "food_item_id": 3,
+      "sale_date": "2026-11-20",
+      "quantity_sold": 331.0,
+      "upper_fence": 325.62
+    },
+    {
+      "food_item_id": 6,
+      "sale_date": "2026-09-18",
+      "quantity_sold": 261.0,
+      "upper_fence": 250.0
+    }
+  ],
+  "warnings": [
+    "Found 176 zero-quantity rows (preserved if legitimate closed/zero-sales days).",
+    "Missing calendar dates detected for items {'1': 15, '2': 15, '3': 15, '4': 15, '5': 15, '6': 15, '7': 15, '8': 15}; preprocessing will explicitly construct continuous daily series.",
+    "Detected 4 unusual high-demand spike observations (preserved in dataset)."
+  ],
+  "errors": []
+}

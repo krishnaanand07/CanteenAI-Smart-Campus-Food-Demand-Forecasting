@@ -1,0 +1,271 @@
+{
+  "model_identifier": "xgboost",
+  "model_version": "1.0.0",
+  "training_date": "2026-11-26T14:00:09.533636+00:00",
+  "random_seed": 42,
+  "feature_names": [
+    "food_item_id",
+    "category_code",
+    "unit_price",
+    "day_of_week",
+    "day_of_month",
+    "month",
+    "is_weekend",
+    "is_sunday",
+    "is_holiday",
+    "dow_sin",
+    "dow_cos",
+    "lag_1",
+    "lag_7",
+    "lag_14",
+    "rolling_mean_7",
+    "rolling_mean_14",
+    "rolling_std_7",
+    "item_train_mean",
+    "item_train_dow_mean"
+  ],
+  "data_source": "synthetic_sample_csv",
+  "is_synthetic": true,
+  "raw_row_count": 1552,
+  "cleaned_row_count": 1672,
+  "modeling_row_count": 1560,
+  "training_samples_count": 1320,
+  "splits": {
+    "train": {
+      "rows": 1088,
+      "date_range": [
+        "2026-05-15",
+        "2026-09-27"
+      ]
+    },
+    "validation": {
+      "rows": 232,
+      "date_range": [
+        "2026-09-28",
+        "2026-10-26"
+      ]
+    },
+    "test": {
+      "rows": 240,
+      "date_range": [
+        "2026-10-27",
+        "2026-11-25"
+      ]
+    }
+  },
+  "training_data_date_range": [
+    "2026-05-15",
+    "2026-10-26"
+  ],
+  "test_data_date_range": [
+    "2026-10-27",
+    "2026-11-25"
+  ],
+  "selection_criterion": "Lowest validation RMSE on chronological validation split (tie-break: validation MAE).",
+  "holdout_test_metrics": {
+    "sample_count": 240,
+    "mae": 20.8833,
+    "rmse": 29.869,
+    "mape": 9.7749,
+    "mape_valid": true,
+    "mape_evaluated_count": 192,
+    "mape_excluded_zero_count": 48,
+    "mape_zero_handling_method": "exclude_zero_actuals (computed strictly on y_true > 0)",
+    "wape": 10.4173,
+    "per_item": {
+      "1": {
+        "food_item_id": 1,
+        "food_item_name": "Veg Thali",
+        "sample_count": 30,
+        "mae": 25.6034,
+        "rmse": 33.0008,
+        "mape": 9.628,
+        "mape_valid": true,
+        "mape_excluded_zero_count": 6,
+        "wape": 9.987
+      },
+      "2": {
+        "food_item_id": 2,
+        "food_item_name": "Masala Dosa",
+        "sample_count": 30,
+        "mae": 15.4678,
+        "rmse": 21.0768,
+        "mape": 8.4301,
+        "mape_valid": true,
+        "mape_excluded_zero_count": 6,
+        "wape": 7.9813
+      },
+      "3": {
+        "food_item_id": 3,
+        "food_item_name": "Veg Biryani",
+        "sample_count": 30,
+        "mae": 23.1645,
+        "rmse": 28.7961,
+        "mape": 13.0198,
+        "mape_valid": true,
+        "mape_excluded_zero_count": 6,
+        "wape": 12.6513
+      },
+      "4": {
+        "food_item_id": 4,
+        "food_item_name": "Paneer Kathi Roll",
+        "sample_count": 30,
+        "mae": 14.7855,
+        "rmse": 20.8104,
+        "mape": 9.4133,
+        "mape_valid": true,
+        "mape_excluded_zero_count": 6,
+        "wape": 9.9722
+      },
+      "5": {
+        "food_item_id": 5,
+        "food_item_name": "Samosa (2 pcs)",
+        "sample_count": 30,
+        "mae": 21.0341,
+        "rmse": 28.515,
+        "mape": 8.2085,
+        "mape_valid": true,
+        "mape_excluded_zero_count": 6,
+        "wape": 8.8664
+      },
+      "6": {
+        "food_item_id": 6,
+        "food_item_name": "Idli Vada Combo",
+        "sample_count": 30,
+        "mae": 12.1711,
+        "rmse": 15.3521,
+        "mape": 9.526,
+        "mape_valid": true,
+        "mape_excluded_zero_count": 6,
+        "wape": 9.4692
+      },
+      "7": {
+        "food_item_id": 7,
+        "food_item_name": "South Indian Meal",
+        "sample_count": 30,
+        "mae": 10.6205,
+        "rmse": 13.8251,
+        "mape": 7.973,
+        "mape_valid": true,
+        "mape_excluded_zero_count": 6,
+        "wape": 9.1714
+      },
+      "8": {
+        "food_item_id": 8,
+        "food_item_name": "Filter Coffee / Tea",
+        "sample_count": 30,
+        "mae": 44.2192,
+        "rmse": 55.6936,
+        "mape": 12.0008,
+        "mape_valid": true,
+        "mape_excluded_zero_count": 6,
+        "wape": 12.9815
+      }
+    }
+  },
+  "recursive_7d_test_metrics": {
+    "sample_count": 56,
+    "mae": 19.7809,
+    "rmse": 26.9983,
+    "mape": 9.5783,
+    "mape_valid": true,
+    "mape_evaluated_count": 48,
+    "mape_excluded_zero_count": 8,
+    "mape_zero_handling_method": "exclude_zero_actuals (computed strictly on y_true > 0)",
+    "wape": 9.3173,
+    "per_item": {
+      "1": {
+        "food_item_id": 1,
+        "food_item_name": "Veg Thali",
+        "sample_count": 7,
+        "mae": 26.2998,
+        "rmse": 34.0913,
+        "mape": 10.2817,
+        "mape_valid": true,
+        "mape_excluded_zero_count": 1,
+        "wape": 9.7561
+      },
+      "2": {
+        "food_item_id": 2,
+        "food_item_name": "Masala Dosa",
+        "sample_count": 7,
+        "mae": 12.8254,
+        "rmse": 17.1086,
+        "mape": 8.8355,
+        "mape_valid": true,
+        "mape_excluded_zero_count": 1,
+        "wape": 6.3313
+      },
+      "3": {
+        "food_item_id": 3,
+        "food_item_name": "Veg Biryani",
+        "sample_count": 7,
+        "mae": 16.0614,
+        "rmse": 19.0184,
+        "mape": 8.6658,
+        "mape_valid": true,
+        "mape_excluded_zero_count": 1,
+        "wape": 8.0193
+      },
+      "4": {
+        "food_item_id": 4,
+        "food_item_name": "Paneer Kathi Roll",
+        "sample_count": 7,
+        "mae": 12.913,
+        "rmse": 17.0549,
+        "mape": 8.1688,
+        "mape_valid": true,
+        "mape_excluded_zero_count": 1,
+        "wape": 7.971
+      },
+      "5": {
+        "food_item_id": 5,
+        "food_item_name": "Samosa (2 pcs)",
+        "sample_count": 7,
+        "mae": 19.2061,
+        "rmse": 23.8287,
+        "mape": 6.8007,
+        "mape_valid": true,
+        "mape_excluded_zero_count": 1,
+        "wape": 7.6214
+      },
+      "6": {
+        "food_item_id": 6,
+        "food_item_name": "Idli Vada Combo",
+        "sample_count": 7,
+        "mae": 12.744,
+        "rmse": 15.5917,
+        "mape": 9.5073,
+        "mape_valid": true,
+        "mape_excluded_zero_count": 1,
+        "wape": 9.3119
+      },
+      "7": {
+        "food_item_id": 7,
+        "food_item_name": "South Indian Meal",
+        "sample_count": 7,
+        "mae": 16.6418,
+        "rmse": 20.0415,
+        "mape": 12.3082,
+        "mape_valid": true,
+        "mape_excluded_zero_count": 1,
+        "wape": 13.4363
+      },
+      "8": {
+        "food_item_id": 8,
+        "food_item_name": "Filter Coffee / Tea",
+        "sample_count": 7,
+        "mae": 41.5557,
+        "rmse": 50.1121,
+        "mape": 12.0585,
+        "mape_valid": true,
+        "mape_excluded_zero_count": 1,
+        "wape": 11.8296
+      }
+    },
+    "horizon_days": 7,
+    "start_date": "2026-10-27",
+    "end_date": "2026-11-02"
+  },
+  "artifact_path": "D:\\Canteen Demand Forecast\\ml\\artifacts\\demand_model.joblib"
+}

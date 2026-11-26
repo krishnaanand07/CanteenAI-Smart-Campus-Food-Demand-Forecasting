@@ -1,0 +1,147 @@
+{
+  "is_synthetic": true,
+  "date_min": "2026-05-01",
+  "date_max": "2026-11-25",
+  "calendar_days": 209,
+  "total_item_day_rows": 1672,
+  "total_zero_demand_rows": 296,
+  "daily_total_mean": 1371.09,
+  "daily_total_std": 762.65,
+  "day_type_summary": {
+    "Saturday": {
+      "count": 30,
+      "mean": 955.17,
+      "std": 267.01,
+      "min": 0.0,
+      "max": 1342.0
+    },
+    "Sunday (Closed)": {
+      "count": 30,
+      "mean": 0.0,
+      "std": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "Weekday (Mon-Fri)": {
+      "count": 149,
+      "mean": 1730.89,
+      "std": 506.96,
+      "min": 0.0,
+      "max": 2922.0
+    }
+  },
+  "monthly_totals": {
+    "2026-05": 34239,
+    "2026-06": 35086,
+    "2026-07": 36273,
+    "2026-08": 46895,
+    "2026-09": 50800,
+    "2026-10": 44807,
+    "2026-11": 38457
+  },
+  "item_statistics": [
+    {
+      "food_item_id": 8,
+      "food_item_name": "Filter Coffee / Tea",
+      "category": "beverages",
+      "mean_daily": 290.21,
+      "std_daily": 164.2,
+      "non_zero_mean": 352.63,
+      "total_sold": 60653.0,
+      "zero_days": 37,
+      "missing_filled_days": 15,
+      "cv": 0.57
+    },
+    {
+      "food_item_id": 1,
+      "food_item_name": "Veg Thali",
+      "category": "lunch",
+      "mean_daily": 219.03,
+      "std_daily": 122.26,
+      "non_zero_mean": 266.15,
+      "total_sold": 45777.0,
+      "zero_days": 37,
+      "missing_filled_days": 15,
+      "cv": 0.56
+    },
+    {
+      "food_item_id": 5,
+      "food_item_name": "Samosa (2 pcs)",
+      "category": "snacks",
+      "mean_daily": 205.29,
+      "std_daily": 116.84,
+      "non_zero_mean": 249.45,
+      "total_sold": 42906.0,
+      "zero_days": 37,
+      "missing_filled_days": 15,
+      "cv": 0.57
+    },
+    {
+      "food_item_id": 2,
+      "food_item_name": "Masala Dosa",
+      "category": "breakfast",
+      "mean_daily": 167.48,
+      "std_daily": 92.92,
+      "non_zero_mean": 203.51,
+      "total_sold": 35003.0,
+      "zero_days": 37,
+      "missing_filled_days": 15,
+      "cv": 0.55
+    },
+    {
+      "food_item_id": 3,
+      "food_item_name": "Veg Biryani",
+      "category": "lunch",
+      "mean_daily": 154.23,
+      "std_daily": 89.24,
+      "non_zero_mean": 187.41,
+      "total_sold": 32234.0,
+      "zero_days": 37,
+      "missing_filled_days": 15,
+      "cv": 0.58
+    },
+    {
+      "food_item_id": 4,
+      "food_item_name": "Paneer Kathi Roll",
+      "category": "snacks",
+      "mean_daily": 124.93,
+      "std_daily": 69.43,
+      "non_zero_mean": 151.81,
+      "total_sold": 26111.0,
+      "zero_days": 37,
+      "missing_filled_days": 15,
+      "cv": 0.56
+    },
+    {
+      "food_item_id": 6,
+      "food_item_name": "Idli Vada Combo",
+      "category": "breakfast",
+      "mean_daily": 110.3,
+      "std_daily": 62.4,
+      "non_zero_mean": 134.02,
+      "total_sold": 23052.0,
+      "zero_days": 37,
+      "missing_filled_days": 15,
+      "cv": 0.57
+    },
+    {
+      "food_item_id": 7,
+      "food_item_name": "South Indian Meal",
+      "category": "lunch",
+      "mean_daily": 99.62,
+      "std_daily": 56.23,
+      "non_zero_mean": 121.05,
+      "total_sold": 20821.0,
+      "zero_days": 37,
+      "missing_filled_days": 15,
+      "cv": 0.56
+    }
+  ],
+  "charts_generated": [
+    "eda_daily_demand.png",
+    "eda_weekday_vs_weekend.png",
+    "eda_item_popularity_variability.png",
+    "eda_monthly_trends.png",
+    "eda_outliers_boxplot.png"
+  ]
+}

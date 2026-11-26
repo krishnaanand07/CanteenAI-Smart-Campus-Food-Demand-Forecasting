@@ -1,0 +1,98 @@
+# CanteenAI Machine Learning Pipeline Configuration
+project:
+  name: "CanteenAI Demand Forecasting"
+  version: "1.0.0"
+  model_version: "1.0.0"
+  random_seed: 42
+
+paths:
+  raw_data_dir: "data/raw"
+  processed_data_dir: "data/processed"
+  sample_data_dir: "data/sample"
+  synthetic_csv: "data/sample/synthetic_canteen_sales.csv"
+  processed_csv: "data/processed/cleaned_daily_demand.csv"
+  features_csv: "data/processed/featured_dataset.csv"
+  artifacts_dir: "artifacts"
+  reports_dir: "reports"
+  backend_db: "../backend/canteen_ai.db"
+
+data:
+  min_real_days_required: 45
+  synthetic_start_date: "2026-05-01"
+  synthetic_num_days: 209  # 2026-05-01 through 2026-11-25 (up to yesterday relative to 2026-11-26)
+  date_column: "sale_date"
+  item_id_column: "food_item_id"
+  item_name_column: "food_item_name"
+  category_column: "category"
+  target_column: "quantity_sold"
+  price_column: "unit_price"
+  total_column: "total_amount"
+  # Documented synthetic campus holiday calendar (Independence Day, Gandhi Jayanti, Mid-Sem Break, Diwali Break)
+  holidays:
+    - "2026-08-15"
+    - "2026-10-02"
+    - "2026-10-19"
+    - "2026-10-20"
+    - "2026-10-21"
+    - "2026-11-08"
+    - "2026-11-09"
+    - "2026-11-10"
+
+preprocessing:
+  clip_negative_quantities: true
+  drop_exact_duplicates: true
+  aggregate_daily: true
+  fill_missing_dates_with_zero: true
+
+features:
+  lags: [1, 7, 14]
+  rolling_windows: [7, 14]
+  rolling_std_windows: [7]
+  min_history_days: 14
+
+split:
+  # Chronological split fractions across unique dates (after lag warm-up)
+  train_fraction: 0.70
+  val_fraction: 0.15
+  test_fraction: 0.15
+  expanding_window_folds: 3
+
+models:
+  random_forest:
+    n_estimators: 200
+    max_depth: 12
+    min_samples_leaf: 3
+    random_state: 42
+    n_jobs: -1
+  gradient_boosting:
+    n_estimators: 200
+    learning_rate: 0.05
+    max_depth: 5
+    min_samples_leaf: 5
+    subsample: 0.85
+    random_state: 42
+  xgboost:
+    n_estimators: 250
+    learning_rate: 0.05
+    max_depth: 5
+    subsample: 0.85
+    colsample_bytree: 0.85
+    random_state: 42
+  lightgbm:
+    n_estimators: 250
+    learning_rate: 0.05
+    num_leaves: 31
+    subsample: 0.85
+    colsample_bytree: 0.85
+    random_state: 42
+    verbose: -1
+
+evaluation:
+  selection_metric: "rmse"
+  mape_zero_strategy: "exclude_zero_actuals"
+  mape_epsilon: 1.0
+
+prediction:
+  safety_buffer_rate: 0.08
+  max_horizon_days: 14
+  default_weekly_days: 7

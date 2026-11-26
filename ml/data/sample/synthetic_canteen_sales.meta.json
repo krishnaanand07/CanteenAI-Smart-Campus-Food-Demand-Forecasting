@@ -1,0 +1,25 @@
+{
+  "is_synthetic": true,
+  "notice": "SYNTHETIC DATASET FOR PIPELINE TESTING ONLY. NOT REAL CANTEEN SALES.",
+  "seed": 42,
+  "start_date": "2026-05-01",
+  "end_date": "2026-11-25",
+  "num_calendar_days": 209,
+  "num_items": 8,
+  "row_count": 1552,
+  "holidays": [
+    "2026-08-15",
+    "2026-10-02",
+    "2026-10-19",
+    "2026-10-20",
+    "2026-10-21",
+    "2026-11-08",
+    "2026-11-09",
+    "2026-11-10"
+  ],
+  "event_spikes": {
+    "2026-08-10": 1.28,
+    "2026-09-18": 1.35,
+    "2026-10-14": 1.32
+  }
+}

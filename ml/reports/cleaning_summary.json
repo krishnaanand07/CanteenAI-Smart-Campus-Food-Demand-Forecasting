@@ -1,0 +1,17 @@
+{
+  "raw_rows": 1552,
+  "dropped_invalid_date_rows": 0,
+  "dropped_negative_qty_rows": 0,
+  "dropped_exact_duplicates": 0,
+  "aggregated_daily_rows": 1552,
+  "filled_missing_calendar_rows": 120,
+  "final_rows": 1672,
+  "num_items": 8,
+  "date_min": "2026-05-01",
+  "date_max": "2026-11-25",
+  "zero_demand_rows": 296,
+  "notes": [
+    "Constructed continuous daily grid: filled 120 missing calendar item-date rows with 0 demand (preserving closure/zero-sales days).",
+    "Preserved all non-negative demand observations including event spikes (no outlier deletion)."
+  ]
+}
