@@ -4,6 +4,7 @@ import {
   getStoredToken,
   registerUnauthorizedHandler,
   setStoredToken,
+  warmUpBackend,
   type ApiResponse,
 } from '@/services/api';
 import {
@@ -64,12 +65,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     async function verifyStoredSession() {
       const stored = getStoredToken();
       if (!stored) {
+        void warmUpBackend();
         if (active) setIsLoading(false);
         return;
       }
 
       if (isJwtExpired(stored)) {
         clearStoredToken();
+        void warmUpBackend();
         if (active) {
           setAuthNotice('Your previous session expired. Please sign in again.');
           setIsLoading(false);
@@ -87,8 +90,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         clearStoredToken();
         setAuthNotice('Your session is no longer valid. Please sign in again.');
       } else {
-        // Backend temporarily unreachable: clear token so unverified session isn't trusted blindly
+        // Backend unreachable even after cold-start window: clear token and inform user
         clearStoredToken();
+        setAuthNotice('Unable to reach the backend server while verifying your session. Please sign in again.');
       }
       setIsLoading(false);
     }

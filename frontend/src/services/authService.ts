@@ -44,7 +44,6 @@ class AuthService {
       const response = await apiFetch('/auth/login', {
         method: 'POST',
         skipAuth: true,
-        timeoutMs: 5000,
         body: JSON.stringify({
           email: credentials.email.trim(),
           password: credentials.password,
@@ -72,7 +71,7 @@ class AuthService {
       return {
         success: false,
         statusCode: 503,
-        message: 'Unable to reach backend authentication service. Please verify the API server is running.',
+        message: 'Unable to reach backend authentication service. The server may still be waking up—please try again in a few seconds.',
       };
     }
   }
@@ -82,7 +81,6 @@ class AuthService {
       const response = await apiFetch('/auth/register', {
         method: 'POST',
         skipAuth: true,
-        timeoutMs: 5000,
         body: JSON.stringify({
           full_name: data.fullName.trim(),
           email: data.email.trim(),
@@ -114,7 +112,7 @@ class AuthService {
       return {
         success: false,
         statusCode: 503,
-        message: 'Unable to reach backend registration service. Please verify the API server is running.',
+        message: 'Unable to reach backend registration service. The server may still be waking up—please try again in a few seconds.',
       };
     }
   }
@@ -124,7 +122,6 @@ class AuthService {
       const response = await apiFetch('/auth/me', {
         method: 'GET',
         skipAuth: true,
-        timeoutMs: 4000,
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -134,7 +131,7 @@ class AuthService {
         return {
           success: false,
           statusCode: response.status,
-          message: 'Session invalid or expired.',
+          message: response.status === 401 ? 'Session invalid or expired.' : `Backend returned HTTP ${response.status}.`,
         };
       }
 
@@ -158,7 +155,8 @@ class AuthService {
       await apiFetch('/auth/logout', {
         method: 'POST',
         skipAuth: true,
-        timeoutMs: 3000,
+        timeoutMs: 5000,
+        retries: 0,
         headers: {
           Authorization: `Bearer ${token}`,
         },

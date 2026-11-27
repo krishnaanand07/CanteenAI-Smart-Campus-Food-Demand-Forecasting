@@ -18,6 +18,12 @@ export const ALLOW_DEMO_FALLBACK =
   import.meta.env.VITE_ENABLE_MOCK_DATA === 'true';
 
 const TOKEN_STORAGE_KEY = 'canteenai_auth_token';
+const DEFAULT_TIMEOUT_MS = 60000; // Covers Render free-tier cold starts (~30-50s)
+const TRANSIENT_STATUS_CODES = new Set([502, 503, 504]);
+const WARMUP_COOLDOWN_MS = 60000;
+
+let lastWarmupStartedAt = 0;
+let warmupPromise: Promise<void> | null = null;
 
 export interface ApiResponse<T = unknown> {
   success: boolean;
@@ -57,13 +63,61 @@ export function clearStoredToken(): void {
   }
 }
 
+function delay(ms: number): Promise<void> {
+  return new Promise((resolve) => window.setTimeout(resolve, ms));
+}
+
+/**
+ * Proactively pings the backend /health endpoint to wake a sleeping free-tier instance.
+ * Deduplicated so multiple mounts or callers within 60s share one wake-up call.
+ */
+export function warmUpBackend(): Promise<void> {
+  if (!API_BASE_URL || typeof window === 'undefined') {
+    return Promise.resolve();
+  }
+
+  const now = Date.now();
+  if (warmupPromise) {
+    return warmupPromise;
+  }
+  if (now - lastWarmupStartedAt < WARMUP_COOLDOWN_MS) {
+    return Promise.resolve();
+  }
+
+  lastWarmupStartedAt = now;
+  const controller = new AbortController();
+  const timeoutId = window.setTimeout(() => controller.abort(), DEFAULT_TIMEOUT_MS);
+
+  warmupPromise = fetch(`${API_BASE_URL}/health`, {
+    method: 'GET',
+    cache: 'no-store',
+    signal: controller.signal,
+  })
+    .then(() => undefined)
+    .catch(() => {
+      // Allow immediate re-attempt on next trigger if warm-up failed
+      lastWarmupStartedAt = 0;
+    })
+    .finally(() => {
+      window.clearTimeout(timeoutId);
+      warmupPromise = null;
+    });
+
+  return warmupPromise;
+}
+
 export async function apiFetch(
   path: string,
-  options: RequestInit & { timeoutMs?: number; skipAuth?: boolean } = {}
+  options: RequestInit & { timeoutMs?: number; skipAuth?: boolean; retries?: number } = {}
 ): Promise<Response> {
-  const { timeoutMs = 5000, skipAuth = false, headers, ...rest } = options;
-  const controller = new AbortController();
-  const timeoutId = window.setTimeout(() => controller.abort(), timeoutMs);
+  const {
+    timeoutMs = DEFAULT_TIMEOUT_MS,
+    skipAuth = false,
+    retries = 2,
+    headers,
+    signal: callerSignal,
+    ...rest
+  } = options;
 
   const mergedHeaders = new Headers(headers || {});
   if (!mergedHeaders.has('Content-Type') && !(rest.body instanceof FormData)) {
@@ -77,19 +131,60 @@ export async function apiFetch(
     }
   }
 
-  try {
-    const response = await fetch(`${API_BASE_URL}${path}`, {
-      ...rest,
-      headers: mergedHeaders,
-      signal: controller.signal,
-    });
+  const deadline = Date.now() + timeoutMs;
+  let lastError: unknown;
 
-    if (response.status === 401 && !skipAuth && onUnauthorized) {
-      onUnauthorized();
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    const remainingMs = deadline - Date.now();
+    if (remainingMs <= 0) {
+      break;
     }
 
-    return response;
-  } finally {
-    window.clearTimeout(timeoutId);
+    const controller = new AbortController();
+    const onCallerAbort = () => controller.abort();
+    if (callerSignal) {
+      if (callerSignal.aborted) {
+        controller.abort();
+      } else {
+        callerSignal.addEventListener('abort', onCallerAbort, { once: true });
+      }
+    }
+
+    const timeoutId = window.setTimeout(() => controller.abort(), remainingMs);
+
+    try {
+      const response = await fetch(`${API_BASE_URL}${path}`, {
+        ...rest,
+        headers: mergedHeaders,
+        signal: controller.signal,
+      });
+
+      if (response.status === 401 && !skipAuth && onUnauthorized) {
+        onUnauthorized();
+      }
+
+      // Retry transient proxy errors while backend is booting up
+      if (TRANSIENT_STATUS_CODES.has(response.status) && attempt < retries && Date.now() + 2000 < deadline) {
+        await delay(2000);
+        continue;
+      }
+
+      return response;
+    } catch (err) {
+      lastError = err;
+      const isAbort = err instanceof DOMException && err.name === 'AbortError';
+      if (isAbort || callerSignal?.aborted || attempt >= retries || Date.now() + 2000 >= deadline) {
+        throw err;
+      }
+      // Retry network/connection-reset errors while Render spins up the container
+      await delay(2000);
+    } finally {
+      window.clearTimeout(timeoutId);
+      if (callerSignal) {
+        callerSignal.removeEventListener('abort', onCallerAbort);
+      }
+    }
   }
+
+  throw lastError ?? new DOMException('Request timed out', 'AbortError');
 }

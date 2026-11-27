@@ -215,7 +215,7 @@ class DashboardService {
     }>
   > {
     try {
-      const response = await apiFetch('/dashboard/overview', { timeoutMs: 5000 });
+      const response = await apiFetch('/dashboard/overview');
       if (response.ok) {
         const data = await response.json();
         return {
@@ -267,7 +267,7 @@ class DashboardService {
 
   async getFoodItems(): Promise<ApiResponse<{ items: FoodItemDemand[]; isDemo: boolean }>> {
     try {
-      const response = await apiFetch('/items?active_only=true', { timeoutMs: 4000 });
+      const response = await apiFetch('/items?active_only=true');
       if (response.ok) {
         const data = await response.json();
         const mapped: FoodItemDemand[] = (Array.isArray(data) ? data : []).map((item: any) => ({
@@ -298,7 +298,6 @@ class DashboardService {
     try {
       const response = await apiFetch('/forecast/generate', {
         method: 'POST',
-        timeoutMs: 8000,
         body: JSON.stringify(payload),
       });
       if (response.ok) {
@@ -362,7 +361,7 @@ class DashboardService {
   > {
     try {
       const qs = dateRange ? computeStartDateParam(dateRange) : '';
-      const response = await apiFetch(`/analytics/sales${qs}`, { timeoutMs: 5000 });
+      const response = await apiFetch(`/analytics/sales${qs}`);
       if (response.ok) {
         const data = await response.json();
         return {
@@ -403,7 +402,7 @@ class DashboardService {
     }>
   > {
     try {
-      const response = await apiFetch('/analytics/wastage', { timeoutMs: 5000 });
+      const response = await apiFetch('/analytics/wastage');
       if (response.ok) {
         const data = await response.json();
         return {
@@ -434,7 +433,7 @@ class DashboardService {
 
   async getModelEvaluationMetrics(): Promise<ApiResponse<ModelMetrics>> {
     try {
-      const response = await apiFetch('/models/evaluation', { timeoutMs: 5000 });
+      const response = await apiFetch('/models/evaluation');
       if (response.ok) {
         const data = await response.json();
         return { success: true, data };

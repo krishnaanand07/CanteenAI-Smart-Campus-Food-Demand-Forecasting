@@ -6,6 +6,7 @@ import { Card, CardContent } from '@/components/ui/Card';
 import { Modal } from '@/components/ui/Modal';
 import { validateEmail, validatePassword } from '@/utils/validators';
 import { useAuth } from '@/context/AuthContext';
+import { warmUpBackend } from '@/services/api';
 import {
   Flame,
   Eye,
@@ -35,6 +36,7 @@ export function LoginPage() {
 
   // Submission & service states
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isWakingUp, setIsWakingUp] = useState(false);
   const [serviceMessage, setServiceMessage] = useState<{
     type: 'error' | 'info';
     text: string;
@@ -44,6 +46,19 @@ export function LoginPage() {
   const [isForgotPasswordOpen, setIsForgotPasswordOpen] = useState(false);
   const [resetEmail, setResetEmail] = useState('');
   const [resetSubmitted, setResetSubmitted] = useState(false);
+
+  useEffect(() => {
+    void warmUpBackend();
+  }, []);
+
+  useEffect(() => {
+    if (!isSubmitting) {
+      setIsWakingUp(false);
+      return;
+    }
+    const timer = window.setTimeout(() => setIsWakingUp(true), 3500);
+    return () => window.clearTimeout(timer);
+  }, [isSubmitting]);
 
   useEffect(() => {
     if (isAuthenticated) {
@@ -128,6 +143,22 @@ export function LoginPage() {
         <div className="mt-6">
           <Card className="shadow-lg border-slate-200/90">
             <CardContent className="p-6 sm:p-8">
+              {/* Cold-start wake-up feedback while request is in flight */}
+              {isWakingUp && (
+                <div
+                  className="mb-5 p-3.5 rounded-lg border text-xs flex items-start gap-2.5 bg-amber-50/80 border-amber-200/80 text-amber-900"
+                  role="status"
+                >
+                  <Info className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                  <div>
+                    <p className="font-semibold">Waking up backend server...</p>
+                    <p className="mt-0.5 leading-relaxed">
+                      The server was asleep due to inactivity. Cold starts can take 30–50 seconds—please keep this tab open.
+                    </p>
+                  </div>
+                </div>
+              )}
+
               {/* Session Expiration or Service Feedback Notice */}
               {(serviceMessage || authNotice) && (
                 <div
